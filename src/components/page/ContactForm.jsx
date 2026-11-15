@@ -1,8 +1,8 @@
-import NetlifyForm, { Field } from './NetlifyForm'
+import Form, { Field } from './Form'
 
 export default function ContactForm() {
   return (
-    <NetlifyForm name="contacto">
+    <Form name="contacto">
       <Field label="Nombre *">
         <input name="nombre" placeholder="Su nombre" required autoComplete="given-name" />
       </Field>
@@ -18,6 +18,6 @@ export default function ContactForm() {
       <Field label="Mensaje" full>
         <textarea name="mensaje" rows="6" placeholder="Su mensaje va aquí" />
       </Field>
-    </NetlifyForm>
+    </Form>
   )
 }

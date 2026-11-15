@@ -93,7 +93,7 @@ npm run migrar:sanity -- --force  # sobrescribe, también lo editado en el panel
 ## Despliegue en Netlify (gratis)
 
 1. En [app.netlify.com](https://app.netlify.com): **Add new site → Import an existing project → GitHub** y elige este repo. La configuración se lee de `netlify.toml`. En **Project configuration → Build & deploy → Branches and deploy contexts** deja **Branch deploys: None** y desactiva **Deploy previews**: solo se despliega `main`.
-2. Formularios: tras el primer despliegue, Netlify detecta solos `contacto` (página de Contacto) e `inscripcion` (botón «Quiero apuntarme» de los talleres, con el curso en el campo `curso`). Para recibir los mensajes por email ve a **Project configuration → Notifications → Emails and webhooks → Form submission notifications → Add notification → Email notification**, elige *Any form* y pon `info@selectaescritura.com`. Los mensajes también quedan guardados en **Forms**. El plan gratuito incluye 100 envíos al mes.
+2. Formularios: `contacto` (página de Contacto) e `inscripcion` (botón «Quiero apuntarme», con el curso en el campo `curso`) se envían a la función `netlify/functions/enviar.js`, que manda el email a `info@selectaescritura.com` con [Resend](https://resend.com) (gratis hasta 3.000 al mes, 100 al día). El dominio tiene que estar verificado en Resend. Crea una API key y añádela en **Project configuration → Environment variables** como `RESEND_API_KEY`. Para probar los formularios en local, pon la misma variable en `.env.local` y arranca con `npx netlify dev` en vez de `npm run dev`.
 3. Opcional: conecta tu dominio en **Domain management**.
 
 ## Tipografías

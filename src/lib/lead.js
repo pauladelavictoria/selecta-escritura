@@ -1,4 +1,4 @@
-// Evento «Lead» de Meta en las páginas indicadas. Se lanza solo cuando Netlify confirma
+// Evento «Lead» de Meta en las páginas indicadas. Se lanza solo cuando se confirma el envío
 // que ha recibido la solicitud, y una sola vez por navegador y página, para contar
 // solicitudes reales. Si el visitante rechazó las cookies, el píxel no está cargado y no se envía nada.
 const LEAD_PAGES = ['/proyecto-con-almudena-sanchez']

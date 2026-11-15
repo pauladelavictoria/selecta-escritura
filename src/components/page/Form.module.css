@@ -75,8 +75,16 @@
 
 .footer { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
 .status { margin: 0; font-size: 15px; }
-.sent { color: var(--deep); font-weight: 600; }
 .error { color: #b3264f; font-weight: 600; }
+.thanks {
+  margin: 64px 0 0;
+  padding-top: 40px;
+  border-top: 1px solid var(--rule);
+  color: var(--deep);
+  font-size: 18px;
+  font-weight: 600;
+  outline: none;
+}
 
 @media (max-width: 767px) {
   .form { grid-template-columns: 1fr; }

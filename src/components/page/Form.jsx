@@ -1,15 +1,15 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import styles from './NetlifyForm.module.css'
+import styles from './Form.module.css'
 
-// Netlify detecta cada formulario por su copia oculta en index.html: los campos deben coincidir.
-// El email que recibe los avisos se configura en el panel de Netlify, no en el código.
+// Los datos van a la función netlify/functions/enviar.js, que los manda por email a info@.
+// «form-name» elige el asunto y «bot-field» es la trampa para bots.
 const messages = {
   sent: '¡Gracias! Hemos recibido tu mensaje y te responderemos lo antes posible.',
   error: 'No se ha podido enviar el mensaje. Inténtalo de nuevo o escríbenos directamente por email.',
 }
 
-export default function NetlifyForm({ name, className = '', onSent, newsletter = true, children }) {
+export default function Form({ name, className = '', onSent, newsletter = true, children }) {
   const [status, setStatus] = useState('idle')
 
   async function handleSubmit(event) {
@@ -17,11 +17,7 @@ export default function NetlifyForm({ name, className = '', onSent, newsletter =
     const form = event.currentTarget
     setStatus('sending')
     try {
-      const response = await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(new FormData(form)).toString(),
-      })
+      const response = await fetch('/.netlify/functions/enviar', { method: 'POST', body: new FormData(form) })
       if (!response.ok) throw new Error(response.statusText)
       form.reset()
       setStatus('sent')
@@ -29,6 +25,15 @@ export default function NetlifyForm({ name, className = '', onSent, newsletter =
     } catch {
       setStatus('error')
     }
+  }
+
+  // Tras enviar, el formulario se cambia por el agradecimiento, que se queda hasta que se cierra la ventana.
+  if (status === 'sent') {
+    return (
+      <p ref={(node) => node?.focus()} tabIndex={-1} className={`${styles.thanks} ${className}`} role="status">
+        {messages.sent}
+      </p>
+    )
   }
 
   return (
@@ -60,15 +65,16 @@ export default function NetlifyForm({ name, className = '', onSent, newsletter =
         <button type="submit" className="button" disabled={status === 'sending'}>
           {status === 'sending' ? 'Enviando…' : 'Enviar'}
         </button>
-        {messages[status] && (
-          <p className={`${styles.status} ${styles[status]}`} role="status">
-            {messages[status]}
+        {status === 'error' && (
+          <p className={`${styles.status} ${styles.error}`} role="alert">
+            {messages.error}
           </p>
         )}
       </div>
     </form>
   )
 }
+
 
 export function Field({ label, full, children }) {
   return (
@@ -80,7 +86,7 @@ export function Field({ label, full, children }) {
 }
 
 // Desplegable propio: la lista nativa la dibuja el navegador y en Safari/Firefox no se puede maquetar.
-// El valor viaja en un campo oculto con el mismo «name», así Netlify lo recibe como cualquier otro.
+// El valor viaja en un campo oculto con el mismo «name», así se envía como cualquier otro.
 export function Select({ label, name, options, full }) {
   const [value, setValue] = useState(options[0])
   const [open, setOpen] = useState(false)

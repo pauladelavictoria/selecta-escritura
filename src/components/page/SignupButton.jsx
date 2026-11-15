@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import NetlifyForm, { Field, Select } from './NetlifyForm'
+import Form, { Field, Select } from './Form'
 import { toPlainText } from '@portabletext/react'
 import { useLocation } from 'react-router-dom'
 import { trackLead } from '../../lib/lead'
@@ -15,18 +15,19 @@ export default function SignupButton({ course, label = 'Quiero apuntarme' }) {
   const { pathname } = useLocation()
   // Cada apertura monta un formulario nuevo, sin el mensaje del envío anterior.
   const [openings, setOpenings] = useState(0)
+  // Tras un envío correcto la ventana solo muestra el agradecimiento, sin título ni introducción.
+  const [sent, setSent] = useState(false)
 
   function open() {
     setOpenings((n) => n + 1)
+    setSent(false)
     dialogRef.current.showModal()
   }
 
   const close = () => dialogRef.current.close()
-  // Tras enviar, deja leer el mensaje de gracias un momento y cierra la ventana.
-  const closeSoon = () => setTimeout(close, 2000)
   const handleSent = () => {
+    setSent(true)
     trackLead(pathname)
-    closeSoon()
   }
 
   return (
@@ -38,17 +39,22 @@ export default function SignupButton({ course, label = 'Quiero apuntarme' }) {
       <dialog
         ref={dialogRef}
         className={styles.dialog}
-        aria-labelledby="signup-title"
+        aria-labelledby={sent ? undefined : 'signup-title'}
+        aria-label={sent ? intro?.title : undefined}
         onClick={(event) => event.target === event.currentTarget && close()}
       >
         <div className={styles.panel}>
           <button type="button" className={styles.close} onClick={close} aria-label="Cerrar">
             ×
           </button>
-          <h2 id="signup-title" className={styles.title}>{intro?.title}</h2>
-          <p className={styles.intro}>{introText}</p>
+          {!sent && (
+            <>
+              <h2 id="signup-title" className={styles.title}>{intro?.title}</h2>
+              <p className={styles.intro}>{introText}</p>
+            </>
+          )}
 
-          <NetlifyForm key={openings} name="inscripcion" className={styles.form} onSent={handleSent} newsletter={false}>
+          <Form key={openings} name="inscripcion" className={sent ? styles.thanks : styles.form} onSent={handleSent} newsletter={false}>
             <input type="hidden" name="curso" value={course} />
             <Field label="Nombre completo">
               <input name="nombre" autoComplete="name" />
@@ -71,7 +77,7 @@ export default function SignupButton({ course, label = 'Quiero apuntarme' }) {
             <Field label="Mensaje" full>
               <textarea name="mensaje" rows="4" />
             </Field>
-          </NetlifyForm>
+          </Form>
         </div>
       </dialog>
     </>
