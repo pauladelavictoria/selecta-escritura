@@ -75,7 +75,7 @@ el enlace **Configurar cookies** del pie vuelve a preguntar. Al activar uno hay 
 Cada noche, [.github/workflows/copia-contenido.yml](.github/workflows/copia-contenido.yml) ejecuta
 [scripts/copia-desde-sanity.mjs](scripts/copia-desde-sanity.mjs): descarga lo publicado en Sanity y lo escribe en `content/`
 (un Markdown por página y por profesor/a, y YAML para portada, menú y contacto) con las imágenes en `public/uploads/`.
-Si cambia algo, lo guarda en `main` con `[skip netlify]`, así que no gasta despliegues.
+Si cambia algo, lo guarda en `main`.
 
 Sirve para llevar los textos a otro CMS si Sanity falla, o para volver a subirlos con el script de migración.
 Para hacer la copia a mano: `npm run copia:sanity`, o en GitHub **Actions → Copia del contenido → Run workflow**.
@@ -90,11 +90,13 @@ npm run migrar:sanity             # se niega si Sanity ya tiene páginas
 npm run migrar:sanity -- --force  # sobrescribe, también lo editado en el panel
 ```
 
-## Despliegue en Netlify (gratis)
+## Despliegue en Hostinger
 
-1. En [app.netlify.com](https://app.netlify.com): **Add new site → Import an existing project → GitHub** y elige este repo. La configuración se lee de `netlify.toml`. En **Project configuration → Build & deploy → Branches and deploy contexts** deja **Branch deploys: None** y desactiva **Deploy previews**: solo se despliega `main`.
-2. Formularios: `contacto` (página de Contacto) e `inscripcion` (botón «Quiero apuntarme», con el curso en el campo `curso`) se envían a la función `netlify/functions/enviar.js`, que manda el email a `info@selectaescritura.com` con [Resend](https://resend.com) (gratis hasta 3.000 al mes, 100 al día). El dominio tiene que estar verificado en Resend. Crea una API key y añádela en **Project configuration → Environment variables** como `RESEND_API_KEY`. Para probar los formularios en local, pon la misma variable en `.env.local` y arranca con `npx netlify dev` en vez de `npm run dev`.
-3. Opcional: conecta tu dominio en **Domain management**.
+1. `npm run build` y sube **todo** el contenido de `dist/` a `public_html`, incluidos `.htaccess` (oculto: actívalo en el administrador de archivos) y `enviar.php`.
+   - `.htaccess`: las rutas como `/cursos` las resuelve React, y los archivos que no existen dan 404 con la página de error de la web.
+   - `enviar.php` recibe los formularios `contacto` (página de Contacto) e `inscripcion` (botón «Quiero apuntarme», con el curso en el campo `curso`) y los manda a `info@` con el correo de Hostinger (`mail()` de PHP). Sale desde `info@`, que tiene que existir como buzón en Hostinger, con «Responder a» el email del visitante.
+2. Sanity: el dominio desde el que se sirve la web tiene que estar en **sanity.io/manage → API → CORS origins** (sin credenciales). Si no, la web sale en blanco. Desde la terminal: `cd studio && npx sanity cors add https://tu-dominio --no-credentials`.
+3. Antes de subir la web nueva al `public_html` del dominio principal, **haz una copia del WordPress antiguo** (`public_html` y la base de datos), que es la fuente del contenido.
 
 ## Tipografías
 

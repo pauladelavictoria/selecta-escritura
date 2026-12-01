@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import styles from './Form.module.css'
 
-// Los datos van a la función netlify/functions/enviar.js, que los manda por email a info@.
+// Los datos van a /enviar.php, que los manda por email a info@.
 // «form-name» elige el asunto y «bot-field» es la trampa para bots.
 const messages = {
   sent: '¡Gracias! Hemos recibido tu mensaje y te responderemos lo antes posible.',
@@ -17,7 +17,7 @@ export default function Form({ name, className = '', onSent, newsletter = true, 
     const form = event.currentTarget
     setStatus('sending')
     try {
-      const response = await fetch('/.netlify/functions/enviar', { method: 'POST', body: new FormData(form) })
+      const response = await fetch('/enviar.php', { method: 'POST', body: new FormData(form) })
       if (!response.ok) throw new Error(response.statusText)
       form.reset()
       setStatus('sent')

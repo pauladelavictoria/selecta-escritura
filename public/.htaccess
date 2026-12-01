@@ -1,0 +1,14 @@
+# Hostinger (Apache): equivalente a las redirecciones de netlify.toml.
+RewriteEngine On
+
+# Archivos que no existen (imágenes, scripts…): 404 de verdad, con la página de error de la web.
+ErrorDocument 404 /index.html
+
+# URL antigua del WordPress
+RewriteRule ^taller-de-experiencias-2/?$ /taller-de-experiencias [R=301,L]
+
+# SPA: cualquier ruta sin archivo propio y sin extensión la resuelve React Router.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]+$
+RewriteRule ^ /index.html [L]

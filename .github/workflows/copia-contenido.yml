@@ -1,5 +1,5 @@
 # Copia de seguridad diaria del contenido de Sanity en /content y public/uploads (ver scripts/copia-desde-sanity.mjs).
-# Solo hace commit si algo ha cambiado, y con [skip netlify] para no gastar un despliegue: la web ya lee de Sanity.
+# Solo hace commit si algo ha cambiado: la web ya lee de Sanity.
 # También se puede lanzar a mano desde GitHub: Actions → Copia del contenido → Run workflow.
 name: Copia del contenido
 
@@ -39,5 +39,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Copia de seguridad del contenido de Sanity [skip netlify]"
+          git commit -m "Copia de seguridad del contenido de Sanity"
           git push origin main

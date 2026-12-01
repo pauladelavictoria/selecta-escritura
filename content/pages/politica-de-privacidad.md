@@ -35,7 +35,7 @@ Para inscribir a menores de 14 años en nuestros talleres es necesario el consen
 
 No cedemos sus datos a terceros, salvo obligación legal. Para prestar nuestros servicios contamos con proveedores que tratan los datos por cuenta nuestra (encargados del tratamiento), con quienes tenemos los correspondientes acuerdos:
 
-- **Netlify, Inc.:** alojamiento del sitio web y recepción de los formularios.
+- **Hostinger International Ltd.:** alojamiento del sitio web, correo electrónico y envío de los formularios.
 - **Zoom Video Communications, Inc.:** impartición de los talleres en línea.
 - **Entidades bancarias:** gestión de cobros por transferencia, domiciliación o Bizum.
 
@@ -43,7 +43,7 @@ Si nos escribe por WhatsApp, sus datos también son tratados por WhatsApp (Meta)
 
 ## 6. Transferencias internacionales de datos
 
-Algunos de estos proveedores (Netlify, Zoom, WhatsApp) tienen su sede en Estados Unidos, por lo que pueden tratar datos fuera del Espacio Económico Europeo. Estas transferencias se amparan en el Marco de Privacidad de Datos UE-EE. UU. (*EU-US Data Privacy Framework*) o en las cláusulas contractuales tipo aprobadas por la Comisión Europea.
+Algunos de estos proveedores (Zoom, WhatsApp) tienen su sede en Estados Unidos, por lo que pueden tratar datos fuera del Espacio Económico Europeo. Estas transferencias se amparan en el Marco de Privacidad de Datos UE-EE. UU. (*EU-US Data Privacy Framework*) o en las cláusulas contractuales tipo aprobadas por la Comisión Europea.
 
 ## 7. Plazos de conservación
 
