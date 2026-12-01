@@ -77,13 +77,50 @@
 .status { margin: 0; font-size: 15px; }
 .error { color: #b3264f; font-weight: 600; }
 .thanks {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
   margin: 64px 0 0;
-  padding-top: 40px;
-  border-top: 1px solid var(--rule);
-  color: var(--deep);
-  font-size: 18px;
-  font-weight: 600;
+  padding: 40px;
+  border-top: 4px solid var(--teal);
+  background: color-mix(in srgb, var(--teal) 12%, var(--paper));
   outline: none;
+  animation: thanks-in var(--slow) var(--ease);
+}
+/* «svg.check» para no chocar con «.check» de las casillas. */
+svg.check {
+  width: 48px;
+  height: 48px;
+  padding: 10px;
+  border-radius: 50%;
+  background: var(--teal);
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+svg.check path {
+  stroke-dasharray: 20;
+  animation: check-draw var(--slow) var(--ease) 150ms both;
+}
+.thanksTitle {
+  margin: 4px 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.1;
+  color: var(--ink);
+}
+.thanksText { margin: 0; max-width: 46ch; font-size: 18px; color: var(--muted); }
+
+@keyframes thanks-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+@keyframes check-draw {
+  from { stroke-dashoffset: 20; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thanks, svg.check path { animation: none; }
 }
 
 @media (max-width: 767px) {

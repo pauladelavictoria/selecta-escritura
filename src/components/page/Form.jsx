@@ -5,7 +5,8 @@ import styles from './Form.module.css'
 // Los datos van a /enviar.php, que los manda por email a info@.
 // «form-name» elige el asunto y «bot-field» es la trampa para bots.
 const messages = {
-  sent: '¡Gracias! Hemos recibido tu mensaje y te responderemos lo antes posible.',
+  sentTitle: '¡Mensaje enviado!',
+  sent: 'Lo hemos recibido correctamente. Nos pondremos en contacto contigo en breve.',
   error: 'No se ha podido enviar el mensaje. Inténtalo de nuevo o escríbenos directamente por email.',
 }
 
@@ -30,9 +31,13 @@ export default function Form({ name, className = '', onSent, newsletter = true, 
   // Tras enviar, el formulario se cambia por el agradecimiento, que se queda hasta que se cierra la ventana.
   if (status === 'sent') {
     return (
-      <p ref={(node) => node?.focus()} tabIndex={-1} className={`${styles.thanks} ${className}`} role="status">
-        {messages.sent}
-      </p>
+      <div ref={(node) => node?.focus()} tabIndex={-1} className={`${styles.thanks} ${className}`} role="status">
+        <svg className={styles.check} viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 12.5l4 4 8-9" />
+        </svg>
+        <p className={styles.thanksTitle}>{messages.sentTitle}</p>
+        <p className={styles.thanksText}>{messages.sent}</p>
+      </div>
     )
   }
 
